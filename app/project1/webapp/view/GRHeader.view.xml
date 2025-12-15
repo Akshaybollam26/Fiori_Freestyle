@@ -1,0 +1,111 @@
+<mvc:View
+    controllerName="project1.controller.GRHeader"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="grHeaderTable"
+                rows="{/gr_header}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="grHeaderTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="grHeaderTitle" text="Goods Receipt Header"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="grHeaderSearch"
+                            placeholder="Filter GR Headers"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="gr_id">
+                        <m:Label text="GR ID"/>
+                        <template>
+                            <m:Text text="{gr_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="gr_number">
+                        <m:Label text="GR Number"/>
+                        <template>
+                            <m:Text text="{gr_number}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="gr_po">
+                        <m:Label text="PO ID"/>
+                        <template>
+                            <m:Text text="{gr_po}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="gr_date">
+                        <m:Label text="GR Date"/>
+                        <template>
+                            <m:Text text="{gr_date}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="gr_stor_loc">
+                        <m:Label text="Storage Location"/>
+                        <template>
+                            <m:Text text="{gr_stor_loc}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="gr_status">
+                        <m:Label text="Status"/>
+                        <template>
+                            <m:Text text="{gr_status}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="12rem" filterProperty="gr_item_receivedquan">
+                        <m:Label text="Received Status"/>
+                        <template>
+                            <m:Text text="{gr_item_receivedquan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

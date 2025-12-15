@@ -1,0 +1,153 @@
+<mvc:View controllerName="project1.controller.Card"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page id="page2" title="Dashboard">
+        <content>
+
+            <!-- ======================= MASTER DATA ======================= -->
+            <VBox class="sapUiMediumMargin">
+                <Title text="Master Data" level="H4" titleStyle="H4" class="sectionTitle"/>
+
+                <HBox class="tileRow">
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="VendorTile"
+                                     header="Vendor"
+                                     subheader="Vendor Records"
+                                     class="dashboardTile"
+                                     press="pressVendor">
+                            <TileContent>
+                                <ImageContent src="sap-icon://supplier"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="MaterialTile"
+                                     header="Material"
+                                     subheader="Material Records"
+                                     class="dashboardTile"
+                                     press="pressMaterial">
+                            <TileContent>
+                                <ImageContent src="sap-icon://product"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- ================= PURCHASE ORDER DATA ================= -->
+            <VBox class="sapUiMediumMargin">
+                <Title text="Purchase Order Data" level="H4" titleStyle="H4" class="sectionTitle"/>
+
+                <HBox class="tileRow">
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="POHeaderTile"
+                                     header="PO Header"
+                                     subheader="Purchase Order Summary"
+                                     class="dashboardTile"
+                                     press="pressPOHeader">
+                            <TileContent>
+                                <ImageContent src="sap-icon://sales-order"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="POItemTile"
+                                     header="PO Item"
+                                     subheader="Purchase Order Items"
+                                     class="dashboardTile"
+                                     press="pressPOItem">
+                            <TileContent>
+                                <ImageContent src="sap-icon://line-chart"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- ================= GOODS RECEIPT DATA ================= -->
+            <VBox class="sapUiMediumMargin">
+                <Title text="Goods Receipt Data" level="H4" titleStyle="H4" class="sectionTitle"/>
+
+                <HBox class="tileRow">
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="GRHeaderTile"
+                                     header="GR Header"
+                                     subheader="Goods Receipt Summary"
+                                     class="dashboardTile"
+                                     press="pressGRHeader">
+                            <TileContent>
+                                <ImageContent src="sap-icon://cargo-train"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="GRItemTile"
+                                     header="GR Item"
+                                     subheader="Goods Receipt Line Items"
+                                     class="dashboardTile"
+                                     press="pressGRItem">
+                            <TileContent>
+                                <ImageContent src="sap-icon://inventory"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- ================= INVENTORY MANAGEMENT ================= -->
+            <VBox class="sapUiMediumMargin">
+                <Title text="Inventory Management" level="H4" titleStyle="H4" class="sectionTitle"/>
+
+                <HBox class="tileRow">
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="InvHeaderTile"
+                                     header="Inventory Header"
+                                     subheader="Stock Overview"
+                                     class="dashboardTile"
+                                     press="pressInventoryHeader">
+                            <TileContent>
+                                <ImageContent src="sap-icon://box"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="InvItemTile"
+                                     header="Inventory Item"
+                                     subheader="Stock Line Items"
+                                     class="dashboardTile"
+                                     press="pressInventoryItem">
+                            <TileContent>
+                                <ImageContent src="sap-icon://appear-offline"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- ================= AUDIT & LOGS ================= -->
+            <VBox class="sapUiMediumMargin">
+                <Title text="Audit and Logs" level="H4" titleStyle="H4" class="sectionTitle"/>
+
+                <HBox class="tileRow">
+                    <VBox class="sapUiTinyMargin">
+                        <GenericTile id="AuditTile"
+                                     header="Audit Logs"
+                                     subheader="System Trace &amp; Logs"
+                                     class="dashboardTile"
+                                     press="pressAudit">
+                            <TileContent>
+                                <ImageContent src="sap-icon://history"/>
+                            </TileContent>
+                        </GenericTile>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+        </content>
+    </Page>
+</mvc:View>

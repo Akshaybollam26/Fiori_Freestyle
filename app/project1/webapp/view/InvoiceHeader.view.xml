@@ -1,0 +1,188 @@
+<mvc:View
+    controllerName="project1.controller.InvoiceHeader"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="InvHeaderTable"
+                rows="{/inv_header}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="invHeaderTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="InvHeaderTitle" text="Invoice Header"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="invHeaderSearch"
+                            placeholder="Filter Invoices"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="inv_header_id">
+                        <m:Label text="Invoice Header ID"/>
+                        <template>
+                            <m:Text text="{inv_header_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_invnumber">
+                        <m:Label text="Invoice Number"/>
+                        <template>
+                            <m:Text text="{inv_header_invnumber}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="inv_header_vendor_id">
+                        <m:Label text="Vendor ID"/>
+                        <template>
+                            <m:Text text="{inv_header_vendor_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="inv_header_vendor">
+                        <m:Label text="Vendor Code"/>
+                        <template>
+                            <m:Text text="{inv_header_vendor}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_refpo">
+                        <m:Label text="Reference PO"/>
+                        <template>
+                            <m:Text text="{inv_header_refpo}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="inv_header_gr">
+                        <m:Label text="GR Number"/>
+                        <template>
+                            <m:Text text="{inv_header_gr}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_date">
+                        <m:Label text="Invoice Date"/>
+                        <template>
+                            <m:Text text="{inv_header_date}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_postdate">
+                        <m:Label text="Posting Date"/>
+                        <template>
+                            <m:Text text="{inv_header_postdate}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="Currency"/>
+                        <template>
+                            <m:Text text="{inv_header_cuky_cuky}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_totalamt_before">
+                        <m:Label text="Amount Before Tax"/>
+                        <template>
+                            <m:Text text="{inv_header_totalamt_before}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="inv_header_taxamt">
+                        <m:Label text="Tax Amount"/>
+                        <template>
+                            <m:Text text="{inv_header_taxamt}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_header_total_amount">
+                        <m:Label text="Total Amount"/>
+                        <template>
+                            <m:Text text="{inv_header_total_amount}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="inv_header_status">
+                        <m:Label text="Status"/>
+                        <template>
+                            <m:Text text="{inv_header_status}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="16rem" filterProperty="inv_header_reason_rejection">
+                        <m:Label text="Reason for Rejection"/>
+                        <template>
+                            <m:Text text="{inv_header_reason_rejection}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem">
+                        <m:Label text="Posted By"/>
+                        <template>
+                            <m:Text text="{inv_header_aspect_postedby}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem">
+                        <m:Label text="Posted At"/>
+                        <template>
+                            <m:Text text="{inv_header_aspect_postedat}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem">
+                        <m:Label text="Verified By"/>
+                        <template>
+                            <m:Text text="{inv_header_aspect_verifiedby}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem">
+                        <m:Label text="Verified At"/>
+                        <template>
+                            <m:Text text="{inv_header_aspect_verifiedat}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

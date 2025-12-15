@@ -1,0 +1,132 @@
+<mvc:View
+    controllerName="project1.controller.Material"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="mmTable"
+                rows="{/mastermaterial}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="mmTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="mmTitle" text="Material Master"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="mmSearch"
+                            placeholder="Filter Materials"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="mm_id">
+                        <m:Label text="Material ID"/>
+                        <template>
+                            <m:Text text="{mm_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="mm_code">
+                        <m:Label text="Material Code"/>
+                        <template>
+                            <m:Text text="{mm_code}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="15rem" filterProperty="mm_desc">
+                        <m:Label text="Description"/>
+                        <template>
+                            <m:Text text="{mm_desc}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="12rem">
+                        <m:Label text="Material Type"/>
+                        <template>
+                            <m:Text text="{mm_types_raw_material}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="Service"/>
+                        <template>
+                            <m:Text text="{mm_types_material_srv}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem">
+                        <m:Label text="Other Type"/>
+                        <template>
+                            <m:Text text="{mm_types_other}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="mm_stdprice">
+                        <m:Label text="Std Price"/>
+                        <template>
+                            <m:Text text="{mm_stdprice}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="UOM"/>
+                        <template>
+                            <m:Text text="{mm_uom_uom}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="mm_gstno">
+                        <m:Label text="GST Number"/>
+                        <template>
+                            <m:Text text="{mm_gstno}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="is_Active">
+                        <m:Label text="Active"/>
+                        <template>
+                            <m:CheckBox selected="{is_Active}" editable="false"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

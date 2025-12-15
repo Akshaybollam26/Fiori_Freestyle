@@ -1,0 +1,166 @@
+<mvc:View
+    controllerName="project1.controller.POHeader"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="poHeaderTable"
+                rows="{/poheader}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="poHeaderTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="poHeaderTitle" text="Purchase Order Header"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="poHeaderSearch"
+                            placeholder="Filter PO Headers"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="po_id">
+                        <m:Label text="PO ID"/>
+                        <template>
+                            <m:Text text="{po_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_number">
+                        <m:Label text="PO Number"/>
+                        <template>
+                            <m:Text text="{po_number}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="po_vm_id">
+                        <m:Label text="Vendor ID"/>
+                        <template>
+                            <m:Text text="{po_vm_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vendor">
+                        <m:Label text="Vendor Code"/>
+                        <template>
+                            <m:Text text="{vendor}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="po_coco">
+                        <m:Label text="Company Code"/>
+                        <template>
+                            <m:Text text="{po_coco}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="po_org">
+                        <m:Label text="Purchasing Org"/>
+                        <template>
+                            <m:Text text="{po_org}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="Currency"/>
+                        <template>
+                            <m:Text text="{po_curr_cuky}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_doc_date">
+                        <m:Label text="Document Date"/>
+                        <template>
+                            <m:Text text="{po_doc_date}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_delivery_date">
+                        <m:Label text="Delivery Date"/>
+                        <template>
+                            <m:Text text="{po_delivery_date}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="12rem">
+                        <m:Label text="Payment Terms"/>
+                        <template>
+                            <m:Text text="{po_payment_terms_vendor} - {po_payment_terms_vendor_date}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="po_total_value">
+                        <m:Label text="Total Value"/>
+                        <template>
+                            <m:Text text="{po_total_value}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="po_status">
+                        <m:Label text="Status"/>
+                        <template>
+                            <m:Text text="{po_status}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="po_remarks">
+                        <m:Label text="Remarks"/>
+                        <template>
+                            <m:Text text="{po_remarks}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="12rem">
+                        <m:Label text="Approved By"/>
+                        <template>
+                            <m:Text text="{po_approved_po_approvedby}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="12rem">
+                        <m:Label text="Approved At"/>
+                        <template>
+                            <m:Text text="{po_approved_po_approvedat}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

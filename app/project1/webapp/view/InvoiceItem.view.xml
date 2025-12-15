@@ -1,0 +1,139 @@
+<mvc:View
+    controllerName="project1.controller.InvoiceItem"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="invItemTable"
+                rows="{/inv_item}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="invItemTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="invItemTitle" text="Invoice Items"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="invItemSearch"
+                            placeholder="Filter Invoice Items"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="inv_item_id">
+                        <m:Label text="Invoice Item ID"/>
+                        <template>
+                            <m:Text text="{inv_item_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="inv_id">
+                        <m:Label text="Invoice Header ID"/>
+                        <template>
+                            <m:Text text="{inv_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="inv_item_po_id">
+                        <m:Label text="PO ID"/>
+                        <template>
+                            <m:Text text="{inv_item_po_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="inv_item_lineitem">
+                        <m:Label text="PO Line Item"/>
+                        <template>
+                            <m:Text text="{inv_item_lineitem}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="inv_item_refgr">
+                        <m:Label text="GR Item ID"/>
+                        <template>
+                            <m:Text text="{inv_item_refgr}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem">
+                        <m:Label text="Invoice Quantity"/>
+                        <template>
+                            <m:Text text="{inv_item_quaninv_order_quan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="UOM"/>
+                        <template>
+                            <m:Text text="{inv_item_uom_uom}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="inv_item_netprice">
+                        <m:Label text="Net Price"/>
+                        <template>
+                            <m:Text text="{inv_item_netprice}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="inv_item_discount">
+                        <m:Label text="Discount"/>
+                        <template>
+                            <m:Text text="{inv_item_discount}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="inv_item_gst">
+                        <m:Label text="GST %"/>
+                        <template>
+                            <m:Text text="{inv_item_gst}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_item_netamt">
+                        <m:Label text="Net Amount"/>
+                        <template>
+                            <m:Text text="{inv_item_netamt}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_item_taxamt">
+                        <m:Label text="Tax Amount"/>
+                        <template>
+                            <m:Text text="{inv_item_taxamt}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="inv_item_totalamt">
+                        <m:Label text="Total Amount"/>
+                        <template>
+                            <m:Text text="{inv_item_totalamt}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

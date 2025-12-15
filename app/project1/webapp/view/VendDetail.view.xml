@@ -1,0 +1,45 @@
+<mvc:View
+    controllerName="project1.controller.VendDetail"
+    xmlns:m="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <m:Page
+        id="detailPage"
+        title="Vendor Details"
+        showNavButton="true"
+        navButtonPress="onNavBack">
+
+        <m:VBox class="sapUiSmallMargin">
+            <m:Label text="VM Code"/>
+            <m:Text text="{detail>/vm_code}"/>
+
+            <m:Label text="Full Name"/>
+            <m:Text text="{detail>/vm_firstname} {detail>/vm_lastname}"/>
+
+            <m:Label text="Address"/>
+            <m:Text text="{detail>/vm_addresses_vm_street}, {detail>/vm_addresses_vm_city}, {detail>/vm_addresses_vm_state}, {detail>/vm_addresses_vm_country} - {detail>/vm_addresses_vm_postal}"/>
+
+            <m:Label text="GST No"/>
+            <m:Text text="{detail>/vm_gstno}"/>
+
+            <m:Label text="Person"/>
+            <m:Text text="{detail>/vm_person}"/>
+
+            <m:Label text="Email"/>
+            <m:Text text="{detail>/vm_email}"/>
+
+            <m:Label text="Payments"/>
+            <m:Text text="{detail>/vm_payments}"/>
+
+            <m:Label text="Active"/>
+            <m:CheckBox selected="{detail>/is_Active}" editable="false"/>
+
+            <m:Label text="Created"/>
+            <m:Text text="{detail>/createdAt} by {detail>/createdBy}"/>
+
+            <m:Label text="Modified"/>
+            <m:Text text="{detail>/modifiedAt} by {detail>/modifiedBy}"/>
+        </m:VBox>
+
+    </m:Page>
+</mvc:View>
+    

@@ -1,0 +1,153 @@
+<mvc:View
+    controllerName="project1.controller.POItem"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="poItemTable"
+                rows="{/poitem}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="poItemTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="poItemTitle" text="Purchase Order Items"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="poItemSearch"
+                            placeholder="Filter PO Items"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="po_id">
+                        <m:Label text="PO ID"/>
+                        <template>
+                            <m:Text text="{po_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="po_lineitem_number">
+                        <m:Label text="Line Item"/>
+                        <template>
+                            <m:Text text="{po_lineitem_number}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="po_item_material_id">
+                        <m:Label text="Material ID"/>
+                        <template>
+                            <m:Text text="{po_item_material_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_item_materials">
+                        <m:Label text="Material Code"/>
+                        <template>
+                            <m:Text text="{po_item_materials}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="po_item_materialsdesc">
+                        <m:Label text="Material Description"/>
+                        <template>
+                            <m:Text text="{po_item_materialsdesc}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem">
+                        <m:Label text="Quantity"/>
+                        <template>
+                            <m:Text text="{po_item_quan_order_quan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="UOM"/>
+                        <template>
+                            <m:Text text="{po_item_uom_uom}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="po_item_netprice">
+                        <m:Label text="Net Price"/>
+                        <template>
+                            <m:Text text="{po_item_netprice}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="po_item_discount">
+                        <m:Label text="Discount"/>
+                        <template>
+                            <m:Text text="{po_item_discount}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="po_item_gst">
+                        <m:Label text="GST %"/>
+                        <template>
+                            <m:Text text="{po_item_gst}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_item_netprice_value">
+                        <m:Label text="Net Value"/>
+                        <template>
+                            <m:Text text="{po_item_netprice_value}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_item_netprice_value2">
+                        <m:Label text="Net Value 2"/>
+                        <template>
+                            <m:Text text="{po_item_netprice_value2}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="po_item_received_quan">
+                        <m:Label text="Received Qty"/>
+                        <template>
+                            <m:Text text="{po_item_received_quan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="po_item_open_quan">
+                        <m:Label text="Open Qty"/>
+                        <template>
+                            <m:Text text="{po_item_open_quan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="po_item_status">
+                        <m:Label text="Item Status"/>
+                        <template>
+                            <m:Text text="{po_item_status}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

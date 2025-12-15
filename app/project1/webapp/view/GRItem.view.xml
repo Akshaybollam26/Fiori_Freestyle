@@ -1,0 +1,118 @@
+<mvc:View
+    controllerName="project1.controller.GRItem"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="grItemTable"
+                rows="{/gr_item}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="grItemTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="grItemTitle" text="Goods Receipt Items"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="grItemSearch"
+                            placeholder="Filter GR Items"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="gr_item_id">
+                        <m:Label text="GR Item ID"/>
+                        <template>
+                            <m:Text text="{gr_item_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="gr_item_ref_id">
+                        <m:Label text="GR Header ID"/>
+                        <template>
+                            <m:Text text="{gr_item_ref_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="gr_item_po_id">
+                        <m:Label text="PO ID"/>
+                        <template>
+                            <m:Text text="{gr_item_po_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="14rem" filterProperty="gr_item_poitem_id">
+                        <m:Label text="PO Item Material ID"/>
+                        <template>
+                            <m:Text text="{gr_item_poitem_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="gr_item_received_quan">
+                        <m:Label text="Received Quantity"/>
+                        <template>
+                            <m:Text text="{gr_item_received_quan}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem">
+                        <m:Label text="UOM"/>
+                        <template>
+                            <m:Text text="{gr_item_uom_uom}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="gr_item_batchno">
+                        <m:Label text="Batch Number"/>
+                        <template>
+                            <m:Text text="{gr_item_batchno}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="16rem" filterProperty="gr_item_remarks">
+                        <m:Label text="Remarks"/>
+                        <template>
+                            <m:Text text="{gr_item_remarks}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

@@ -1,0 +1,228 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "project1",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.20.0",
+      "toolsId": "23f5730a-887f-46ee-b458-a14983382079"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/my/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.2",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "project1.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "project1.view",
+        "async": true,
+        "viewPath": "project1.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name": "RouteView2",
+          "pattern": "Audit",
+          "target": [
+            "TargetView2"
+          ]
+        },
+        {
+          "name": "RouteVendor",
+          "pattern": "vendor",
+          "target": [
+            "TargetVendor"
+          ]
+        },
+        {
+          "name": "RouteVendDetail",
+          "pattern": "vendDetail/{vm_code}",
+          "target": [
+            "TargetVendDetail"
+          ]
+        },
+        {
+          "name": "RouteMaterial",
+          "pattern": "material",
+          "target": [
+            "TargetMaterial"
+          ]
+        },
+        {
+          "name": "RoutePOHeader",
+          "pattern": "POHeader",
+          "target": [
+            "TargetPOHeader"
+          ]
+        },
+        {
+          "name": "RoutePOItem",
+          "pattern": "POItem",
+          "target": [
+            "TargetPOItem"
+          ]
+        },
+        {
+          "name": "RouteGRHeader",
+          "pattern": "GRHeader",
+          "target": [
+            "TargetGRHeader"
+          ]
+        },
+        {
+          "name": "RouteGRItem",
+          "pattern": "GRItem",
+          "target": [
+            "TargetGRItem"
+          ]
+        },
+        {
+          "name": "RouteInvoiceHeader",
+          "pattern": "InvoiceHeader",
+          "target": [
+            "TargetInvoiceHeader"
+          ]
+        },
+        {
+          "name": "RouteInvoiceItem",
+          "pattern": "InvoiceItem",
+          "target": [
+            "TargetInvoiceItem"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "id": "Card",
+          "name": "Card"
+        },
+        "TargetView2": {
+          "id": "View1",
+          "name": "View1"
+        },
+        "TargetVendor": {
+          "id": "Vendor",
+          "name": "Vendor"
+        },
+        "TargetVendDetail": {
+          "id": "VendDetail",
+          "name": "VendDetail"
+        },
+        "TargetMaterial":{
+          "id": "Material",
+          "name": "Material"
+        },
+        "TargetPOHeader":{
+          "id": "POHeader",
+          "name": "POHeader"
+        },
+        "TargetPOItem":{
+          "id": "POItem",
+          "name": "POItem"
+        },
+        "TargetGRHeader":{
+          "id": "GRHeader",
+          "name": "GRHeader"
+        },
+        "TargetGRItem":{
+          "id": "GRItem",
+          "name": "GRItem"
+        },
+        "TargetInvoiceHeader":{
+          "id": "InvoiceHeader",
+          "name": "InvoiceHeader"
+        },
+        "TargetInvoiceItem":{
+          "id": "InvoiceItem",
+          "name": "InvoiceItem"
+        }
+      }
+    },
+
+    "rootView": {
+        "viewName": "project1.view.App",
+        "type": "XML",
+        "id": "App",
+        "async": true
+      }
+    }
+  }

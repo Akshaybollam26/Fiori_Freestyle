@@ -1,0 +1,132 @@
+<mvc:View
+    controllerName="project1.controller.Vendor"
+    xmlns="sap.ui.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:m="sap.m"
+    height="100%">
+
+    <m:Page
+        showHeader="false"
+        enableScrolling="false"
+        class="sapUiContentPadding">
+
+        <m:content>
+
+            <!-- Top Padding -->
+            <m:VBox height="1rem"/>
+
+            <Table
+                id="vmTable"
+                rows="{/vendormaster}"
+                selectionMode="Single"
+                enableCellFilter="true"
+                rowSelectionChange="onRowSelect"
+                ariaLabelledBy="vmTitle">
+
+                <extension>
+                    <m:OverflowToolbar>
+                        <m:Title id="vmTitle" text="Vendor Master"/>
+                        <m:ToolbarSpacer/>
+                        <m:SearchField
+                            id="vmSearch"
+                            placeholder="Filter Vendors"
+                            width="15rem"
+                            search="onGlobalSearch"/>
+                    </m:OverflowToolbar>
+                </extension>
+
+                <columns>
+
+                    <Column width="14rem" filterProperty="vm_id">
+                        <m:Label text="Vendor ID"/>
+                        <template>
+                            <m:Text text="{vm_id}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vm_code">
+                        <m:Label text="Vendor Code"/>
+                        <template>
+                            <m:Text text="{vm_code}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vm_firstname">
+                        <m:Label text="First Name"/>
+                        <template>
+                            <m:Text text="{vm_firstname}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vm_lastname">
+                        <m:Label text="Last Name"/>
+                        <template>
+                            <m:Text text="{vm_lastname}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="22rem">
+                        <m:Label text="Address"/>
+                        <template>
+                            <m:Text text="{vm_addresses_vm_street}, {vm_addresses_vm_city}, {vm_addresses_vm_state}, {vm_addresses_vm_country} - {vm_addresses_vm_postal}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="10rem" filterProperty="vm_gstno">
+                        <m:Label text="GST Number"/>
+                        <template>
+                            <m:Text text="{vm_gstno}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vm_person">
+                        <m:Label text="Contact Person"/>
+                        <template>
+                            <m:Text text="{vm_person}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="15rem" filterProperty="vm_email">
+                        <m:Label text="Email"/>
+                        <template>
+                            <m:Text text="{vm_email}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="8rem" filterProperty="vm_payments">
+                        <m:Label text="Payment Terms"/>
+                        <template>
+                            <m:Text text="{vm_payments}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="6rem" filterProperty="is_Active">
+                        <m:Label text="Active"/>
+                        <template>
+                            <m:CheckBox selected="{is_Active}" editable="false"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="createdAt">
+                        <m:Label text="Created"/>
+                        <template>
+                            <m:Text text="{createdAt} by {createdBy}"/>
+                        </template>
+                    </Column>
+
+                    <Column width="18rem" filterProperty="modifiedAt">
+                        <m:Label text="Modified"/>
+                        <template>
+                            <m:Text text="{modifiedAt} by {modifiedBy}"/>
+                        </template>
+                    </Column>
+
+                </columns>
+            </Table>
+
+            <!-- Bottom Padding -->
+            <m:VBox height="1rem"/>
+
+        </m:content>
+    </m:Page>
+</mvc:View>

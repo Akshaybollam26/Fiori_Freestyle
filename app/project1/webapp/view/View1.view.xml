@@ -1,0 +1,50 @@
+<mvc:View controllerName="project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+            <Table
+                id="AuditTable"
+                inset="false"
+                items="{path: '/audit'}">
+
+                <headerToolbar>
+                    <Toolbar id="toolbar1">
+                        <Title id="title1" text="PO Audit Log" level="H2" />
+                    </Toolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column id="c1">
+                        <Text id="t1" text="PO ID" />
+                    </Column>
+
+                    <Column id="c2">
+                        <Text id="t2" text="Error Status" />
+                    </Column>
+
+                    <Column id="c3">
+                        <Text id="t3" text="Audit Status" />
+                    </Column>
+
+                    <Column id="c4">
+                        <Text id="t4" text="Audit Log" />
+                    </Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem id="cl1" >
+                        <cells>
+                            <Text id="t11" text="{error_po}" />
+                            <Text id="t12" text="{error_status}" />
+                            <Text id="t13" text="{audit_status}" />
+                            <Text id="t14" text="{audit_log_auditby}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+
+            </Table>
+        </content>
+
+    </Page>
+</mvc:View>
